@@ -1,0 +1,12 @@
+SampleRate = 50;
+Trajanje = 60 * 2;
+SamplesPerTrigger = SampleRate * Trajanje;
+vrijeme = (0:1/SampleRate:Trajanje-1/SampleRate)';
+napon = 1 + 0.2*sin(2*pi*0.05*vrijeme) + 0.05*randn(size(vrijeme));
+Rntc = 2000 .* (napon ./ (10 - napon));
+snaga = napon .* (napon ./ Rntc);
+plot(vrijeme, snaga);
+xlabel('Vrijeme (s)');
+ylabel('Snaga (W)');
+title('Snaga na NTC otporniku');
+grid on;
